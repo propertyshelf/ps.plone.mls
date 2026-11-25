@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      i18n:domain="ps.plone.mls"
+      tal:define="problems view/problems;
+                  errors python:view.count('error');
+                  warnings python:view.count('warning')">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title i18n:translate="">MLS translation audit</title>
+  <style>
+    body { font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; color: #1f2933; margin: 24px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    p.lead { margin: 0 0 18px; color: #52606d; max-width: 70em; }
+    .summary { margin: 0 0 18px; font-weight: 600; }
+    .ok { color: #1d7a3e; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #d9e2ec; }
+    th { background: #f0f4f8; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .sev { font-weight: 700; font-size: 12px; text-transform: uppercase; }
+    .sev.error { color: #b42318; }
+    .sev.warning { color: #9a6700; }
+    ul { margin: 0; padding-left: 16px; }
+    code { font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1 i18n:translate="">MLS translation audit</h1>
+  <p class="lead" i18n:translate="help_mls_translation_audit">Translations of an MLS page
+    must show the same listings or developments: the same MLS view switched on, the same
+    filters and the same MLS connection. Otherwise a listing page's language links lead to
+    404 pages. Errors change which items a translation shows; warnings only change how they
+    are shown.</p>
+  <p><a tal:attributes="href string:${request/URL}?format=json"
+        i18n:translate="">Download as JSON</a></p>
+
+  <p class="summary ok" tal:condition="not:problems"
+     i18n:translate="">No problems: every translated MLS page is configured the same in all
+    its languages.</p>
+  <p class="summary" tal:condition="problems" i18n:translate="">
+    <span i18n:name="errors" tal:replace="errors">0</span> errors,
+    <span i18n:name="warnings" tal:replace="warnings">0</span> warnings.</p>
+
+  <table tal:condition="problems">
+    <thead>
+      <tr>
+        <th i18n:translate="">Severity</th>
+        <th i18n:translate="">Pages</th>
+        <th i18n:translate="">MLS view</th>
+        <th i18n:translate="">Problem</th>
+        <th i18n:translate="">Values</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr tal:repeat="problem problems">
+        <td><span tal:attributes="class string:sev ${problem/severity}"
+                  tal:content="problem/severity">error</span></td>
+        <td><ul>
+          <li tal:repeat="page problem/pages">
+            <code tal:content="page/lang">en</code>
+            <a tal:attributes="href page/url" tal:content="page/path">/path</a></li>
+        </ul></td>
+        <td tal:content="problem/view">Listing Collection</td>
+        <td><span tal:replace="problem/kind">filter differs</span><tal:setting
+            condition="problem/setting">: <code tal:content="problem/setting">listing_type</code></tal:setting></td>
+        <td><ul>
+          <li tal:repeat="lang python:sorted(problem['values'])">
+            <code tal:content="lang">en</code>:
+            <span tal:replace="python:problem['values'][lang]">value</span></li>
+        </ul></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

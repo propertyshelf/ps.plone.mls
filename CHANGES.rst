@@ -19,6 +19,14 @@ Changelog
   changes the replaced code.
   [Zach Cashero]
 
+- Add ``@@mls-translation-audit`` (site root, Manager only, needs plone.app.multilingual). It
+  lists translated MLS pages (listing collection, listing search, recent listings,
+  development collection) whose translations are configured differently: the MLS view
+  switched on in some languages only, different filters, or a different MLS connection
+  (errors, because a listing then exists in one language and is a 404 in another), and
+  different display settings (warnings). ``?format=json`` returns the same data.
+  [Zach Cashero]
+
 
 0.23 (2026-11-06)
 -----------------

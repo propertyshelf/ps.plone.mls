@@ -42,6 +42,18 @@
       />
 
 
+  <!-- MLS translation audit (translation_audit.py). Needs plone.app.multilingual. -->
+  <!-- ========================================================================== -->
+  <browser:page
+      zcml:condition="installed plone.app.multilingual"
+      class=".translation_audit.MLSTranslationAudit"
+      for="Products.CMFCore.interfaces.ISiteRoot"
+      layer=".interfaces.IPloneMLSLayer"
+      name="mls-translation-audit"
+      permission="cmf.ManagePortal"
+      />
+
+
   <!-- Breadcrumb Navigation. -->
   <!-- ====================== -->
   <browser:page
