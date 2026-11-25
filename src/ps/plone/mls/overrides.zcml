@@ -1,0 +1,26 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:zcml="http://namespaces.zope.org/zcml">
+
+  <!-- Replace plone.app.multilingual's language-alternates (hreflang) viewlet with one whose
+       cache does not depend on the first visitor's host or permissions; see
+       browser/multilingual.py. An override rather than a registration on our browser layer:
+       both layers are equally specific, so which one wins would depend on the order the
+       layers are applied. Plone loads add-ons' overrides.zcml through includePluginsOverrides.
+       Plone 5 only: the Plone 4 sites run other versions of plone.app.multilingual. -->
+  <configure zcml:condition="installed plone.app.multilingual">
+    <configure zcml:condition="have plone-5">
+      <browser:viewlet
+          name="plone.app.multilingual.alternate-languages"
+          for="plone.app.multilingual.interfaces.ITranslatable"
+          manager="plone.app.layout.viewlets.interfaces.IHtmlHead"
+          class=".browser.multilingual.AlternateLanguagesViewlet"
+          template="browser/templates/alternate-languages.pt"
+          layer="plone.app.multilingual.interfaces.IPloneAppMultilingualInstalled"
+          permission="zope.Public"
+          />
+    </configure>
+  </configure>
+
+</configure>

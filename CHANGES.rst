@@ -5,7 +5,19 @@ Changelog
 0.24 (unreleased)
 -----------------
 
-- Nothing changed yet.
+- Replace plone.app.multilingual's language-alternates (hreflang) viewlet on Plone 5
+  (``overrides.zcml``). Upstream caches absolute URLs keyed only on the page and the catalog
+  counter, so the first visitor after a change fixed the links for everyone: their host and
+  protocol (mls-ecuador.com pointed Google at the staging host and at ``http://``) and their
+  permissions (an editor's view could list private translations). The new viewlet caches
+  paths per anonymous/authenticated viewer and builds URLs from the current request, points
+  a default page's alternates at its folder so they match the canonical URL, and adds
+  ``x-default`` for the site's default language. On listing and development detail pages,
+  which are traversed from a collection page, each alternate links the same item under the
+  translated collection (``/es/bienes-raices/listados-recientes/rs2600573``) instead of the
+  collection itself, so the links match the page's canonical URL. A test fails when upstream
+  changes the replaced code.
+  [Zach Cashero]
 
 
 0.23 (2026-11-06)
