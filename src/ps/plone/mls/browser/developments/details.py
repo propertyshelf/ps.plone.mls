@@ -236,6 +236,16 @@ class IContactForm(form.Schema):
         title=_(u'label_message', default=u'Message'),
     )
 
+    # Honeypot anti-spam field, the same as the MLS contact form. The
+    # development templates hide it with CSS, so people never fill it in; spam
+    # bots tend to fill every field they find, and any value here marks the
+    # submission as spam (see ContactForm.handle_send). The name is
+    # deliberately generic, so it looks like a real field to bots.
+    homepage = schema.TextLine(
+        required=False,
+        title=_(u'Homepage'),
+    )
+
     form.widget(captcha=CaptchaFieldWidget)
     captcha = schema.TextLine(
         required=True,
@@ -300,6 +310,23 @@ class ContactForm(form.Form):
         data, errors = self.extractData()
         if errors:
             self.status = self.formErrorsMessage
+            return
+
+        if data.get('homepage'):
+            # Honeypot filled in: a bot. Show the usual success message
+            # without sending anything, so the bot gets no signal to adapt.
+            logger.info(
+                u'Development contact submission blocked as spam (honeypot '
+                u'field filled) for development %s.',
+                self.development.id.value,
+            )
+            self._email_sent = True
+            plone_api.portal.show_message(
+                message=_(u'Your contact request was sent successfully.'),
+                request=self.request,
+                type='info',
+            )
+            self.request.response.redirect(self.request.URL)
             return
 
         if 'captcha' in data:

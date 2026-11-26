@@ -425,6 +425,15 @@
             <h2 class="col-xs-12" i18n:translate="">Contact</h2>
             <div id="development-contact-form" class="col-xs-12 col-sm-6"
                 tal:condition="contact_form">
+              <tal:comment tal:condition="nothing">
+                Hides the anti-spam honeypot field (IContactForm.homepage in
+                details.py). People never see it; bots fill it in and are
+                silently rejected. It sits inside this div because the Sucre
+                theme rebuilds the section and copies only this div's content.
+              </tal:comment>
+              <style type="text/css">
+                #development-contact-form [id$="form-widgets-homepage"] { display: none !important; }
+              </style>
               <form action=""
                   tal:condition="not: contact_form/already_sent"
                   tal:replace="structure contact_form/render"></form>

@@ -38,6 +38,13 @@ Changelog
   property (Plone 4), which is empty on migrated Plone 5 sites (``utils.site_title``).
   [Zach Cashero]
 
+- Development contact form: add a honeypot anti-spam field (``homepage``), the same as the
+  MLS contact form and the agent contact portlet (plone.mls.listing 1.27). The development
+  templates hide it with CSS; a submission that fills it in gets the normal success message,
+  but no mail is sent and the attempt is logged. The captcha option ("Show Captcha" in the
+  development collection settings) stays available.
+  [Zach Cashero]
+
 
 0.23 (2026-11-06)
 -----------------
