@@ -282,10 +282,8 @@ class ContactForm(form.Form):
 
     def updateWidgets(self):
         super(ContactForm, self).updateWidgets()
-        urltool = plone_api.portal.get_tool(name='portal_url')
-        portal = urltool.getPortalObject()
         subject = u'{portal_title}: {title}'.format(
-            portal_title=portal.getProperty('title').decode('utf-8'),
+            portal_title=utils.site_title(),
             title=self.development.title.value,
         )
         self.widgets['subject'].mode = HIDDEN_MODE

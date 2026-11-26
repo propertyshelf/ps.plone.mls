@@ -28,6 +28,27 @@ def is_mls_detail_view(view):
     return any(iface.providedBy(view) for iface in MLS_DETAIL_VIEWS)
 
 
+def site_title(portal=None):
+    """The site title as unicode, as edited in Site Setup.
+
+    Plone 5 keeps it in the registry (``plone.site_title``). The site object's
+    ``title`` property is Plone 4's place for it; on Plone 5 it is no longer
+    updated and is often empty on migrated sites, which turned inquiry email
+    subjects into ``: <listing title> (<id>)``. It is only the fallback here.
+    """
+    try:
+        title = api.portal.get_registry_record('plone.site_title')
+    except InvalidParameterError:
+        title = None
+    if not title:
+        if portal is None:
+            portal = api.portal.get()
+        title = portal.getProperty('title') or u''
+    if isinstance(title, bytes):
+        title = title.decode('utf-8')
+    return title
+
+
 def validate_email(value):
     if value:
         if not check_email(value):

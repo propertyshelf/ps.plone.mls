@@ -33,6 +33,11 @@ Changelog
   language links use. Works with the matching change in plone.mls.listing 1.27.
   [Zach Cashero]
 
+- Development contact emails: take the site title in the subject from Site Setup (the
+  ``plone.site_title`` registry record on Plone 5), falling back to the site's ``title``
+  property (Plone 4), which is empty on migrated Plone 5 sites (``utils.site_title``).
+  [Zach Cashero]
+
 
 0.23 (2026-11-06)
 -----------------
