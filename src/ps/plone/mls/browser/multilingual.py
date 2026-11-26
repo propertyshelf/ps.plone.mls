@@ -29,25 +29,15 @@ from Acquisition import aq_parent
 from plone.app.multilingual.browser import viewlets as pam_viewlets
 from plone.app.multilingual.interfaces import ITranslationManager
 from plone.memoize import ram
-from plone.mls.listing.browser.interfaces import IListingDetails
 from plone.registry.interfaces import IRegistry
 from Products.CMFCore.utils import getToolByName
 from Products.CMFPlone.defaultpage import is_default_page
-from ps.plone.mls.interfaces import IDevelopmentDetails
-from ps.plone.mls.interfaces import IDevelopmentListings
+from ps.plone.mls.utils import is_mls_detail_view
 from zope.component import getMultiAdapter
 from zope.component import queryUtility
 
 
 X_DEFAULT = 'x-default'
-
-# Views that show one MLS item under a collection page (see mls_item_suffix): listing
-# details (also under a development), development details and a development's listings.
-MLS_DETAIL_VIEWS = (IListingDetails, IDevelopmentDetails, IDevelopmentListings)
-
-
-def is_mls_detail_view(view):
-    return any(iface.providedBy(view) for iface in MLS_DETAIL_VIEWS)
 
 
 def _alternates_cachekey(fun, self):

@@ -3,7 +3,10 @@
 
 from plone import api
 from plone.api.exc import InvalidParameterError
+from plone.mls.listing.browser.interfaces import IListingDetails
 from ps.plone.mls import _
+from ps.plone.mls.interfaces import IDevelopmentDetails
+from ps.plone.mls.interfaces import IDevelopmentListings
 from zope.interface import Invalid
 
 import re
@@ -14,6 +17,15 @@ check_email = re.compile(
 
 check_for_url = re.compile(
     r'http[s]?://').search
+
+# Views that show one MLS item traversed from a collection page: listing details
+# (also under a development), development details and a development's listings.
+MLS_DETAIL_VIEWS = (IListingDetails, IDevelopmentDetails, IDevelopmentListings)
+
+
+def is_mls_detail_view(view):
+    """True when ``view`` shows one listing or development, not the collection."""
+    return any(iface.providedBy(view) for iface in MLS_DETAIL_VIEWS)
 
 
 def validate_email(value):

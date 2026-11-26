@@ -902,7 +902,15 @@ class DevelopmentCanonicalURL(ViewletBase):
 
     @memoize
     def render(self):
+        """A development (or a listing in it) traversed from the collection
+        page is its own canonical URL: the address as requested. The
+        collection page itself uses Plone's usual canonical object, so when it
+        is its folder's default page the folder is canonical, in line with the
+        page's language links."""
         context_state = queryMultiAdapter(
             (self.context, self.request), name=u'plone_context_state')
-        base_url = context_state.current_base_url()
-        return u'    <link rel="canonical" href="{0}" />'.format(base_url)
+        if utils.is_mls_detail_view(self.view):
+            url = context_state.current_base_url()
+        else:
+            url = context_state.canonical_object_url()
+        return u'    <link rel="canonical" href="{0}" />'.format(url)

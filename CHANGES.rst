@@ -27,6 +27,12 @@ Changelog
   different display settings (warnings). ``?format=json`` returns the same data.
   [Zach Cashero]
 
+- Canonical URL of development collection pages: a development (or a listing in it) is
+  still its own canonical URL, but the collection page itself now uses Plone's canonical
+  object, so when it is its folder's default page the folder is canonical, the address its
+  language links use. Works with the matching change in plone.mls.listing 1.27.
+  [Zach Cashero]
+
 
 0.23 (2026-11-06)
 -----------------
